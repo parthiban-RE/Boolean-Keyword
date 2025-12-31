@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Search File</title>
+</head>
+<body>
+    <h2>View Search File</h2>
+
+    <!-- Display the search file details -->
+    <div>
+        <p><strong>Filename:</strong> <span th:text="${searchfile.filename}"></span></p>
+        <p><strong>Status:</strong> <span th:text="${searchfile.status}"></span></p>
+    </div>
+
+    <!-- Display the decrypted content -->
+    <div>
+        <h3>Decrypted Content:</h3>
+        <pre th:text="${decryptedContent}"></pre>
+    </div>
+
+    <!-- Add a link back to the home page or other pages -->
+    <p><a href="/">Back to Home</a></p>
+</body>
+</html>

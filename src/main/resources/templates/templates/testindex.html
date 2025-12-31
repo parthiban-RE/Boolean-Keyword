@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Upload and Encrypt File</title>
+</head>
+<body>
+    <h1>Upload File</h1>
+    <form method="post" enctype="multipart/form-data" action="/testupload">
+        <input type="file" name="file" required>
+        <button type="submit">Upload</button>
+    </form>
+    <p th:text="${message}"></p>
+    <div th:if="${file_name}">
+        <h2>File Details</h2>
+        <p>File Name: <span th:text="${file_name}"></span></p>
+        <p>Keywords: <span th:text="${keywords}"></span></p>
+        <p>Encrypted Content: <span th:text="${encrypted_content}"></span></p>
+        <p>Encrypted Keywords: <span th:text="${encrypted_keywords}"></span></p>
+        <p>Secret Key: <span th:text="${secretkey}"></span></p>
+    </div>
+</body>
+</html>

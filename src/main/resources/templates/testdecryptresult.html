@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Decryption Result</title>
+</head>
+<body>
+    <h1>Decryption Result</h1>
+    <p th:text="${message}"></p>
+    <div th:if="${filename}">
+        <h2>File Name: <span th:text="${filename}"></span></h2>
+        <p>Decrypted Content:</p>
+        <pre th:text="${decrypted_content}"></pre>
+    </div>
+</body>
+</html>

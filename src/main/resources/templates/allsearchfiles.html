@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1000/xhtml">
+
+    <!-- Basic -->
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">   
+   
+    <!-- Mobile Metas -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+ 
+     <!-- Site Metas -->
+    <title>Cloud Data</title>  
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    <!-- Site Icons -->
+    <link rel="shortcut icon" href="../assets/images/favicon.ico" type="image/x-icon" />
+    <link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="../assets/css/bootstrap.min.css">
+    <!-- Site CSS -->
+    <link rel="stylesheet" href="../assets/style.css">
+    <!-- ALL VERSION CSS -->
+    <link rel="stylesheet" href="../assets/css/versions.css">
+    <!-- Responsive CSS -->
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../assets/css/custom.css">
+
+    <!-- Modernizer for Portfolio -->
+    <script src="../assets/js/modernizer.js"></script>
+
+    <!--[if lt IE 9]>
+      <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+      <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
+    <![endif]-->
+    <style>
+        .custom-table {
+            background-color: #f9f9f9; /* Choose your preferred color */
+        }
+
+        .custom-table th {
+            background-color: #343a40; /* Background color for table headers */
+            color: white; /* Text color for table headers */
+        }
+
+        .custom-table td {
+            background-color: #ffffff; /* Background color for table cells */
+        }
+         body {
+            background: url("../assets/images/pexels-edward-jenner-4252526.jpg");
+            background-size: 1370px 700px;
+            background-repeat: no-repeat;
+            margin-top: 1%;
+            padding: 1%;
+        }
+    </style>
+
+</head>
+<body class="host_version"> 
+
+	<!-- Modal -->
+
+    <!-- LOADER -->
+	<div id="preloader">
+		<div class="loader-container">
+			<div class="progress-br float shadow">
+				<div class="progress__item"></div>
+			</div>
+		</div>
+	</div>
+	<!-- END LOADER -->	
+	
+	<!-- Start header -->
+	<header class="top-navbar">
+		<nav class="navbar navbar-expand-lg navbar-light bg-light">
+			<div class="container-fluid">
+				<a class="navbar-brand" href="index.html">
+					<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+        <!-- <p style="color: yellow; font-size: 24px; font-weight: bold;">CLOUD DATA WAREHOUSE</p> -->
+        
+    <i class="fa fa-cloud" style="font-size:20px;color:white"></i>
+    <i class="fa fa-cloud" style="font-size:24px;color:orange"></i>
+    <i class="fa fa-cloud" style="font-size:36px;color:white"></i>
+    <i class="fa fa-cloud" style="font-size:48px;color:white"></i>
+    <i class="fa fa-cloud" style="font-size:50px;color:orange"></i>
+				</a>
+				<button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbars-host" aria-controls="navbars-rs-food" aria-expanded="false" aria-label="Toggle navigation">
+					<span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+				</button>
+				<div class="collapse navbar-collapse" id="navbars-host">
+					<ul class="navbar-nav ml-auto">
+						<li class="nav-item active"><a class="nav-link" th:href="@{/ownerindex}">Home</a></li>
+						<li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+						<li class="nav-item"><a class="nav-link" th:href="@{/dataowner/allsearchfiles}">User Requests</a></li>
+						<li class="nav-item"><a class="nav-link" th:href="@{/dataowner/logout}">Logout</a></li>
+						
+						
+					</ul>
+					<!-- <ul class="nav navbar-nav navbar-right">
+                        <li><a class="hover-btn-new log orange" href="#" data-toggle="modal" data-target="#login"><span>Book Now</span></a></li>
+                    </ul> -->
+				</div>
+			</div>
+		</nav>
+	</header>
+	<!-- End header -->
+	
+		<!-- Indicators -->
+		
+		
+			
+				
+					 <div class="container mt-5">
+        <h2 class="text-center">User Requests</h2>
+        
+        <!-- Display message if no files found -->
+        <div th:if="${searchFiles == null or searchFiles.isEmpty()}" class="alert alert-warning" role="alert">
+            No files found.
+        </div>
+        
+        <!-- Display the list of search files -->
+        <div th:if="${searchFiles != null and not searchFiles.isEmpty()}">
+            <table class="table table-bordered table-hover mt-4 custom-table">
+                <thead class="thead-dark">
+                    <tr>
+                        <th scope="col">Filename</th>
+                        <th scope="col">User ID</th>
+                        <th scope="col">Upload ID</th>
+                        <th scope="col">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="searchfile : ${searchFiles}">
+                        <td th:text="${searchfile.filename}"></td>
+                        <td th:text="${searchfile.user.id}"></td>
+                        <td th:text="${searchfile.upload.id}"></td>
+                        <td>
+                            <form th:action="@{/dataowner/accept}" method="post">
+                                <input type="hidden" name="id" th:value="${searchfile.id}" />
+                                <button type="submit" class="btn btn-primary" th:if="${searchfile.status != 'Accepted'}" name="accept" value="Accept">Accept</button>
+                            </form>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+				</div><!-- end section -->
+			</div>
+			
+			<!-- Left Control -->
+			
+		</div>
+	</div>
+	
+   
+
+    <a href="#" id="scroll-to-top" class="dmtop global-radius"><i class="fa fa-angle-up"></i></a>
+
+    <!-- ALL JS FILES -->
+    <script src="../assets/js/all.js"></script>
+    <!-- ALL PLUGINS -->
+    <script src="../assets/js/custom.js"></script>
+	<script src="../assets/js/timeline.min.js"></script>
+	<script>
+		timeline(document.querySelectorAll('.timeline'), {
+			forceVerticalMode: 700,
+			mode: 'horizontal',
+			verticalStartPosition: 'left',
+			visibleItems: 4
+		});
+	</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Search Results</title>
+</head>
+<body>
+    <h1>Search Results</h1>
+    <p th:text="${message}"></p>
+    <div th:if="${results}">
+        <ul>
+            <li th:each="result : ${results}">
+                <p>File Name: <span th:text="${result.fileName}"></span></p>
+                <p>Encrypted Content: <span th:text="${result.encryptedContent}"></span></p>
+                <p>Encrypted Keywords: <span th:text="${result.encryptedKeywords}"></span></p>
+                <form method="get" action="/testdecrypt">
+                    <input type="hidden" name="filename" th:value="${result.fileName}">
+                    <input type="hidden" name="secretkey" th:value="${secretkey}">
+                    <button type="submit">Decrypt</button>
+                </form>
+            </li>
+        </ul>
+    </div>
+</body>
+</html>
